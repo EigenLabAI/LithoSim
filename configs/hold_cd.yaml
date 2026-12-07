@@ -1,0 +1,8 @@
+# A projection mirror of fused silica (no zero crossing of the expansion) heats into
+# a CD error within two wafers; the dose controller holds the CD. The dose it asks
+# for changes the heat load of the same wafer, so every wafer is a fixed point.
+seed: 1
+thermal: {mirror: {material: fused silica}}
+dose: {target: auto, control: hold_cd, tolerance: 1.0e-3, max_iterations: 8}
+lot: {wafers: 2}
+couplings: {stage: false, thermal: true, dose_noise: false}

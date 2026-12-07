@@ -1,0 +1,9 @@
+# Three wafers of 16 nm lines at 32 nm pitch, all couplings on.
+# Every key is optional; what is left out comes from lithosim.config.DEFAULT.
+seed: 1
+illumination: {shape: dipole_x, sigma: 0.7, radius: 0.2}
+optics: {na: 0.33, focus_range: 80 nm, focus_planes: 9}
+pattern: {kind: line_space, pitch: 32 nm, cd: 16 nm}
+dose: {target: auto, control: fixed}
+lot: {wafers: 3, fields_per_wafer: 96, overhead: 12 s}
+couplings: {stage: true, thermal: true, dose_noise: true}

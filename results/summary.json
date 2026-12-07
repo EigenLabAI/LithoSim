@@ -1,0 +1,211 @@
+{
+ "ledger": {
+  "laser_W": 4999.5107296836195,
+  "inband_W": 249.36722613108964,
+  "wafer_clear_W": 0.364391937500789,
+  "wafer_patterned_W": 0.11504715728757596,
+  "wall_plug_to_wafer": 7.2885519644409e-05,
+  "closure": 0.0,
+  "dose_J_m2": 219.30907488692992,
+  "scan_speed_m_s": 0.06390558405522855,
+  "exposure_time_s": 0.031296169647265226,
+  "pulses_per_site": 1564.8084823632614,
+  "wafers_per_hour": 55.74691457609406,
+  "irradiance_W_m2": 7007.537259630555
+ },
+ "handover": {
+  "sent_W": 249.36722613108964,
+  "received_W": 249.50822443751002,
+  "difference": 0.0005654243687431837
+ },
+ "lot": {
+  "ULE at its zero crossing": {
+   "wavefront_last_pm": 58.04752789187948,
+   "cd_error_last_nm": -0.0005655240488998212,
+   "cd_error_worst_nm": 0.0005655240488998212,
+   "wafers_printed": 25,
+   "cd_error_wafer_5_nm": -0.0002473136750700779,
+   "wavefront_wafer_5_pm": 21.612680680643127,
+   "peak_rise_last_K": 3.3749765877875575,
+   "dose_correction_last": 1.0,
+   "mean_iterations": 1.0,
+   "max_iterations": 1,
+   "not_converged": 0,
+   "refreshes": 15
+  },
+  "ULE, zero crossing 30 K low": {
+   "wavefront_last_pm": 1899.1488015464643,
+   "cd_error_last_nm": 0.02512328752807164,
+   "cd_error_worst_nm": 0.02512328752807164,
+   "wafers_printed": 25,
+   "cd_error_wafer_5_nm": 0.011037490084939641,
+   "wavefront_wafer_5_pm": 1250.271708557656,
+   "peak_rise_last_K": 3.3749765877875575,
+   "dose_correction_last": 1.0,
+   "mean_iterations": 1.0,
+   "max_iterations": 1,
+   "not_converged": 0,
+   "refreshes": 25
+  },
+  "fused silica": {
+   "wavefront_last_pm": 18486.12377747027,
+   "cd_error_last_nm": NaN,
+   "cd_error_worst_nm": 9.352331488744243,
+   "wafers_printed": 11,
+   "cd_error_wafer_5_nm": 3.3652093813639525,
+   "wavefront_wafer_5_pm": 12648.169231064669,
+   "peak_rise_last_K": 3.2580521019758066,
+   "dose_correction_last": 1.0,
+   "mean_iterations": 1.0,
+   "max_iterations": 1,
+   "not_converged": 0,
+   "refreshes": 25
+  },
+  "fused silica, dose holds CD": {
+   "wavefront_last_pm": 18651.295472007903,
+   "cd_error_last_nm": NaN,
+   "cd_error_worst_nm": 7.133861106429254,
+   "wafers_printed": 11,
+   "cd_error_wafer_5_nm": 0.013130402889153342,
+   "wavefront_wafer_5_pm": 12940.114410261194,
+   "peak_rise_last_K": 3.287335508870001,
+   "dose_correction_last": 1.0245825304908196,
+   "mean_iterations": 3.04,
+   "max_iterations": 8,
+   "not_converged": 3,
+   "refreshes": 19
+  },
+  "time_constants_s": [
+   6781.659856555033,
+   776.5738004652064,
+   252.71896720604366
+  ]
+ },
+ "refresh": [
+  {
+   "tolerance_pm": 0,
+   "optics_refreshes": 25,
+   "wafers": 25,
+   "max_cd_difference_nm": 0.0,
+   "wall_s": 14.872264916000859
+  },
+  {
+   "tolerance_pm": 1,
+   "optics_refreshes": 24,
+   "wafers": 25,
+   "max_cd_difference_nm": 9.108608476498742e-06,
+   "wall_s": 14.448330458000783
+  },
+  {
+   "tolerance_pm": 2,
+   "optics_refreshes": 15,
+   "wafers": 25,
+   "max_cd_difference_nm": 3.8351442521741757e-05,
+   "wall_s": 14.039795374999812
+  },
+  {
+   "tolerance_pm": 5,
+   "optics_refreshes": 7,
+   "wafers": 25,
+   "max_cd_difference_nm": 6.295407404588369e-05,
+   "wall_s": 13.29481179100003
+  },
+  {
+   "tolerance_pm": 10,
+   "optics_refreshes": 3,
+   "wafers": 25,
+   "max_cd_difference_nm": 0.0001699521478443521,
+   "wall_s": 12.72271874999933
+  },
+  {
+   "tolerance_pm": 20,
+   "optics_refreshes": 2,
+   "wafers": 25,
+   "max_cd_difference_nm": 0.00030114223548310964,
+   "wall_s": 12.99210520899942
+  },
+  {
+   "tolerance_pm": 50,
+   "optics_refreshes": 0,
+   "wafers": 25,
+   "max_cd_difference_nm": 0.0005655240488237205,
+   "wall_s": 12.498377916999743
+  }
+ ],
+ "reproducibility": {
+  "same_seed_max_difference": 0.0,
+  "sites": 16,
+  "cd_error_mean_nm": 0.031256763865447255,
+  "cd_error_sd_nm": 0.0261259027991822,
+  "placement_sd_nm": 0.26478020157368803,
+  "placement_minus_ma_max_nm": 0.005958130045977089,
+  "msd_x_mean_nm": 0.8810217975943576,
+  "dose_error_sd": 4.482148161582034e-05,
+  "dose_error_expected_sd": 0.0010848845170962837,
+  "pulses": 1564.8031900678916
+ },
+ "stochastic": {
+  "machine still and cold": {
+   "cd_mean_nm": 19.818803140535344,
+   "cd_sd_nm": 0.2828197927306737,
+   "ler_nm": 4.530136956141509,
+   "lwr_nm": 6.471342013988961,
+   "placement_sd_nm": 0.14124612209881598
+  },
+  "all couplings on": {
+   "cd_mean_nm": 19.935398096674316,
+   "cd_sd_nm": 0.31913146825951316,
+   "ler_nm": 4.60364447319748,
+   "lwr_nm": 6.596850439579397,
+   "placement_sd_nm": 0.11689267987282831
+  }
+ },
+ "runtime": {
+  "total_s": 14.365819042001021,
+  "setup_s": 11.777085415998954,
+  "per_wafer_s": 0.8619159026669271
+ },
+ "factorial": {
+  "ULE at its zero crossing": {
+   "all_on_cd_error_nm": 0.05836981349351004,
+   "sum_of_singles_nm": 0.05771246178197713,
+   "interaction_nm": 0.0006573517115329094,
+   "largest_interaction_nm": 0.0013480389406893764,
+   "largest_interaction_at": "thermal + focus",
+   "all_on_placement_nm": -0.2329022079515797
+  },
+  "fused silica": {
+   "all_on_cd_error_nm": 13.134871985266505,
+   "sum_of_singles_nm": 2.6595455249484976,
+   "interaction_nm": 10.475326460318009,
+   "largest_interaction_nm": 10.6939222621268,
+   "largest_interaction_at": "thermal + focus",
+   "all_on_placement_nm": -0.04708069551674232
+  },
+  "seed_sd_stage_only_nm": 0.003905260921991481
+ },
+ "validation": {
+  "passed": 106,
+  "total": 106
+ },
+ "dose_noise": [
+  {
+   "source": "source dose control on (default)",
+   "pulse_energy_sigma": 0.04291542053739367,
+   "pulses_in_window": 1564,
+   "windows": 40,
+   "dose_error_sd": 2.2594060852735876e-05,
+   "white_noise_estimate": 0.0010851630518229894,
+   "lag_1_correlation": -0.41149986568469143
+  },
+  {
+   "source": "source dose control off",
+   "pulse_energy_sigma": 0.03275016878869325,
+   "pulses_in_window": 1564,
+   "windows": 40,
+   "dose_error_sd": 0.0007626547381190908,
+   "white_noise_estimate": 0.0008281236130376447,
+   "lag_1_correlation": -0.00015974886504412054
+  }
+ ]
+}

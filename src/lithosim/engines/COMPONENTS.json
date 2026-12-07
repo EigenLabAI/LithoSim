@@ -1,0 +1,65 @@
+{
+  "euv_source": {
+    "package": "euv_source",
+    "role": "source",
+    "repository": "https://github.com/CommonCapital/EUV-Source-Simulator",
+    "version": "0.1.0",
+    "files": 18,
+    "lines": 2692,
+    "sha256_16": "855c9e3e66250302"
+  },
+  "euv_collector": {
+    "package": "euv_collector",
+    "role": "collector",
+    "repository": "https://github.com/CommonCapital/EUV-Collector-Simulator",
+    "version": "0.1.1",
+    "files": 16,
+    "lines": 2263,
+    "sha256_16": "183b67787ba5fef3"
+  },
+  "euv_mask": {
+    "package": "euv_mask",
+    "role": "mask",
+    "repository": "https://github.com/CommonCapital/EUV-Mask-Simulator",
+    "version": "0.1.0",
+    "files": 20,
+    "lines": 3682,
+    "sha256_16": "73271d55b90a309e"
+  },
+  "euv_projection": {
+    "package": "euv_projection",
+    "role": "projection",
+    "repository": "https://github.com/CommonCapital/EUV-Projection-Simulator",
+    "version": "0.1.0",
+    "files": 19,
+    "lines": 3533,
+    "sha256_16": "ac6363cfc02c82f8"
+  },
+  "euv_stage": {
+    "package": "euv_stage",
+    "role": "stage",
+    "repository": "https://github.com/CommonCapital/EUV-Stage-Simulator",
+    "version": "0.1.0",
+    "files": 21,
+    "lines": 4362,
+    "sha256_16": "cf99c85be798b11a"
+  },
+  "stochastic_resist": {
+    "package": "stochastic_resist",
+    "role": "resist",
+    "repository": "https://github.com/CommonCapital/Stochastic-Resist-Simulator",
+    "version": "0.1.0",
+    "files": 18,
+    "lines": 2206,
+    "sha256_16": "0ef6bab2c279edac"
+  },
+  "thermal_vacuum": {
+    "package": "thermal_vacuum",
+    "role": "thermal and vacuum",
+    "repository": "https://github.com/CommonCapital/EUV-Thermal-Vacuum-Simulator",
+    "version": "0.1.0",
+    "files": 20,
+    "lines": 3680,
+    "sha256_16": "cff26990fde7f76b"
+  }
+}

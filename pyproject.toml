@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lithosim"
+version = "0.1.0"
+description = "LithoSim: an open EUV scanner simulator that couples seven independent engines (source, collector, mask, projection, stage, resist, thermal and vacuum) with a multirate orchestrator, an energy ledger, explicit coordinate frames and an interactive 3-D viewer"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/lithosim/viewer/vendor/LICENSE-three"]
+authors = [{ name = "CommonCapital" }]
+requires-python = ">=3.11"
+keywords = ["euv", "lithography", "scanner", "co-simulation", "multiphysics", "digital model", "three.js", "semiconductor", "simulation", "overlay", "critical dimension"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "h5py>=3.9",
+    "pyyaml>=6",
+    "pandas>=2",
+    "pint>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/CommonCapital/LithoSim"
+Repository = "https://github.com/CommonCapital/LithoSim.git"
+Issues = "https://github.com/CommonCapital/LithoSim/issues"
+Changelog = "https://github.com/CommonCapital/LithoSim/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/CommonCapital/LithoSim#readme"
+
+[project.optional-dependencies]
+service = ["tornado>=6.2"]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "ruff>=0.6", "streamlit>=1.40", "pytest-playwright>=0.5", "tornado>=6.2"]
+
+[project.scripts]
+lithosim = "lithosim.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lithosim = ["viewer/*.html", "viewer/*.js", "viewer/*.css", "viewer/vendor/*", "engines/COMPONENTS.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: browser end-to-end tests of the Streamlit front end and the 3-D viewer (need Playwright + a browser)",
+    "slow: runs every engine's own validation suite",
+]
+addopts = "-m 'not e2e and not slow'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# the engines are vendored copies, linted in their own repositories
+extend-exclude = ["notebooks", "src/lithosim/engines", "src/lithosim/viewer/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/lithosim/validation.py" = ["E501"]  # one-line check descriptions

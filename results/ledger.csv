@@ -1,0 +1,48 @@
+mask,element,in_W,out_W,lost_W,lost_to,band,engine
+clear,drive laser on droplet,4999.5107296836195,3997.194857171761,1002.3158725118583,not absorbed,all,source
+clear,plasma,3997.194857171761,3200.033808775687,797.1610483960744,"ion kinetic energy 768 W, other channels 0 W, left in the plasma 29 W",all,source
+clear,hand-over source -> collector,3200.033808775687,3200.2437233548385,-0.2099145791517003,quadrature difference,all,contract
+clear,emission outside the collector,3200.2437233548385,1389.6987261145096,1810.544997240329,vessel walls,all,collector
+clear,collector coating,1389.6987261145096,148.69800490241283,1241.0007212120968,collector mirror,all,collector
+clear,out-of-band light,148.69800490241283,68.26997346075333,80.4280314416595,spectral filter,all,collector
+clear,spectral filter,68.26997346075333,54.61597876860267,13.653994692150661,filter,in-band,illustrative
+clear,illuminator mirror 1,54.61597876860267,36.5927057749638,18.023272993638876,mirror,in-band,projection
+clear,illuminator mirror 2,36.5927057749638,24.517112869225745,12.075592905738052,mirror,in-band,projection
+clear,illuminator mirror 3,24.517112869225745,16.42646562238125,8.090647246844494,mirror,in-band,projection
+clear,illuminator mirror 4,16.42646562238125,11.00573196699544,5.420733655385812,mirror,in-band,projection
+clear,field and slit apertures,11.00573196699544,6.603439180197263,4.402292786798176,blades,in-band,illustrative
+clear,pellicle (in),6.603439180197263,6.016019404510625,0.5874197756866382,pellicle,in-band,illustrative
+clear,mask,6.016019404510625,4.429512202084523,1.5865072024261018,mask blank and absorber,in-band,mask
+clear,pellicle (out),4.429512202084523,4.035477670510025,0.39403453157449864,pellicle,in-band,illustrative
+clear,projection mirror 1,4.035477670510025,2.7037700392417165,1.331707631268308,mirror,in-band,projection
+clear,projection mirror 2,2.7037700392417165,1.8115259262919503,0.8922441129497662,mirror,in-band,projection
+clear,projection mirror 3,1.8115259262919503,1.2137223706156068,0.5978035556763435,mirror,in-band,projection
+clear,projection mirror 4,1.2137223706156068,0.8131939883124566,0.40052838230315024,mirror,in-band,projection
+clear,projection mirror 5,0.8131939883124566,0.544839972169346,0.2683540161431106,mirror,in-band,projection
+clear,projection mirror 6,0.544839972169346,0.36504278135346185,0.17979719081588413,mirror,in-band,projection
+clear,residual gas,0.36504278135346185,0.364391937500789,0.0006508438526728333,gas,in-band,thermal and vacuum
+clear,wafer,0.364391937500789,0.0,0.364391937500789,resist and wafer,in-band,resist
+patterned,drive laser on droplet,4999.5107296836195,3997.194857171761,1002.3158725118583,not absorbed,all,source
+patterned,plasma,3997.194857171761,3200.033808775687,797.1610483960744,"ion kinetic energy 768 W, other channels 0 W, left in the plasma 29 W",all,source
+patterned,hand-over source -> collector,3200.033808775687,3200.2437233548385,-0.2099145791517003,quadrature difference,all,contract
+patterned,emission outside the collector,3200.2437233548385,1389.6987261145096,1810.544997240329,vessel walls,all,collector
+patterned,collector coating,1389.6987261145096,148.69800490241283,1241.0007212120968,collector mirror,all,collector
+patterned,out-of-band light,148.69800490241283,68.26997346075333,80.4280314416595,spectral filter,all,collector
+patterned,spectral filter,68.26997346075333,54.61597876860267,13.653994692150661,filter,in-band,illustrative
+patterned,illuminator mirror 1,54.61597876860267,36.5927057749638,18.023272993638876,mirror,in-band,projection
+patterned,illuminator mirror 2,36.5927057749638,24.517112869225745,12.075592905738052,mirror,in-band,projection
+patterned,illuminator mirror 3,24.517112869225745,16.42646562238125,8.090647246844494,mirror,in-band,projection
+patterned,illuminator mirror 4,16.42646562238125,11.00573196699544,5.420733655385812,mirror,in-band,projection
+patterned,field and slit apertures,11.00573196699544,6.603439180197263,4.402292786798176,blades,in-band,illustrative
+patterned,pellicle (in),6.603439180197263,6.016019404510625,0.5874197756866382,pellicle,in-band,illustrative
+patterned,mask,6.016019404510625,2.170479846241298,3.845539558269327,mask blank and absorber,in-band,mask
+patterned,pellicle (out),2.170479846241298,1.9774012474052678,0.1930785988360304,pellicle,in-band,illustrative
+patterned,projection mirror 1,1.9774012474052678,1.3248588357615294,0.6525424116437384,mirror,in-band,projection
+patterned,pupil stop,1.3248588357615294,0.8536441807892735,0.4712146549722559,stop,in-band,projection
+patterned,projection mirror 2,0.8536441807892735,0.5719416011288133,0.2817025796604602,mirror,in-band,projection
+patterned,projection mirror 3,0.5719416011288133,0.38320087275630493,0.18874072837250838,mirror,in-band,projection
+patterned,projection mirror 4,0.38320087275630493,0.25674458474672435,0.1264562880095806,mirror,in-band,projection
+patterned,projection mirror 5,0.25674458474672435,0.1720188717803053,0.08472571296641904,mirror,in-band,projection
+patterned,projection mirror 6,0.1720188717803053,0.11525264409280457,0.05676622768750074,mirror,in-band,projection
+patterned,residual gas,0.11525264409280457,0.11504715728757596,0.00020548680522861074,gas,in-band,thermal and vacuum
+patterned,wafer,0.11504715728757596,0.0,0.11504715728757596,resist and wafer,in-band,resist

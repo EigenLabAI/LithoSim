@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LithoSim viewer</title>
+<style>
+  :root { color-scheme: dark; --bg:#12151a; --panel:#1a1e25; --line:#2c333d; --text:#e6e9ee; --dim:#9aa3b2; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display:grid; grid-template-columns: minmax(0,1fr) 380px; grid-template-rows: auto minmax(0,1fr) auto; height:100vh; }
+  #bar { grid-column:1/3; display:flex; flex-wrap:wrap; gap:14px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  #bar b { font-size:14px; margin-right:6px; }
+  #bar label { color:var(--dim); display:flex; gap:6px; align-items:center; }
+  #view { grid-column:1; grid-row:2; position:relative; min-height:0; overflow:hidden; }
+  #view canvas { display:block; width:100%; height:100%; }
+  #side { grid-column:2; grid-row:2/4; overflow-y:auto; background:var(--panel); border-left:1px solid var(--line); padding:10px 12px; }
+  #foot { grid-column:1; grid-row:3; padding:8px 12px; background:var(--panel); border-top:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  #foot input[type=range] { flex:1; min-width:160px; }
+  #clock { color:var(--dim); font-variant-numeric: tabular-nums; }
+  h2 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin:16px 0 6px; border-bottom:1px solid var(--line); padding-bottom:3px; }
+  h3 { margin:0 0 4px; font-size:15px; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { padding:2px 4px; vertical-align:top; border-bottom:1px solid #222830; text-align:left; }
+  td:last-child { text-align:right; font-variant-numeric: tabular-nums; }
+  td.prev { color:var(--dim); } td.num { white-space:nowrap; } td.barcell { width:70px; }
+  .bar { height:8px; background:#5aa9ff; border-radius:2px; }
+  .badge { display:inline-block; padding:0 6px; border-radius:8px; color:#fff; font-size:11px; }
+  .module, .hint { color:var(--dim); } .flag { color:#ffb454; }
+  #maps { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  figure { margin:0; } figure canvas { width:100%; aspect-ratio:1; border:1px solid var(--line); border-radius:4px; image-rendering:pixelated; }
+  figcaption { font-size:11px; color:var(--dim); } figcaption b { color:var(--text); font-weight:600; }
+  canvas.chart { width:100%; border:1px solid var(--line); border-radius:4px; }
+  button, select, input[type=number], input[type=text] { background:#232a33; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:4px 8px; font:inherit; }
+  button:hover:not(:disabled) { background:#2d3641; cursor:pointer; } button:disabled { opacity:.5; }
+  #runpanel { display:none; } details { margin:6px 0; } summary { cursor:pointer; color:var(--text); font-weight:600; }
+  #runpanel .checks { flex-wrap:wrap; gap:4px 12px; } #runpanel .checks label { flex:none; } #runpanel .checks input { width:auto; }
+  #f_history { width:100%; } .zoom button { width:30px; font-weight:700; } .zoom button + button { margin-left:4px; }
+  #view { background:#e7eaee; } #runpanel .row { display:flex; gap:6px; align-items:center; margin:4px 0; } #runpanel .row label { flex:1; color:var(--dim); }
+  #runpanel input, #runpanel select { width:120px; } #status { color:var(--dim); min-height:1.4em; }
+  progress { width:100%; height:6px; }
+  @media (max-width: 900px) { #app { grid-template-columns: 1fr; grid-template-rows:auto 55vh auto auto; height:auto; } #side { grid-column:1; grid-row:4; border-left:0; } #bar { grid-column:1; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <b>LithoSim</b>
+    <label>Exploded view <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label><input id="section" type="checkbox"> Cut at the scan plane</label>
+    <label title="Frame, vessels, cabinets and pipework: decorative"><input id="housings" type="checkbox" checked> Machinery</label>
+    <label><input id="rays" type="checkbox" checked> Beam</label>
+    <label><input id="fidelity" type="checkbox"> Colour by fidelity</label>
+    <label>View <select id="viewsel">
+      <option value="machine">Whole machine</option><option value="optics">Optics</option><option value="source">Source</option>
+      <option value="reticle">Reticle stage</option><option value="wafer">Wafer stage</option></select></label>
+    <span class="zoom"><button id="zoom_out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom_in" title="Zoom in" aria-label="Zoom in">+</button></span>
+    <button id="reset">Reset view</button>
+  </div>
+  <div id="view"></div>
+  <div id="side">
+    <div id="runpanel">
+      <h2>Run</h2>
+      <div class="row"><label for="f_preset">Preset</label><select id="f_preset">
+        <option value="default">16 nm lines, default machine</option>
+        <option value="hot">Hot mirror with dose feedback</option>
+        <option value="contacts">24 nm contact holes</option>
+        <option value="still">Cold and still (no couplings)</option>
+        <option value="defocus">30 nm out of focus</option></select></div>
+      <details open><summary>Pattern and optics</summary>
+      <div class="row"><label for="f_kind">Pattern</label><select id="f_kind"><option value="line_space">lines and spaces</option><option value="contacts">contact holes</option></select></div>
+      <div class="row"><label for="f_pitch">Pitch at the wafer [nm]</label><input id="f_pitch" type="number" min="24" max="200" step="4" value="32"></div>
+      <div class="row"><label for="f_shape">Illumination</label><select id="f_shape"><option value="dipole_x">dipole</option><option value="annular">annular</option><option value="quadrupole">quadrupole</option><option value="disc">disc</option></select></div>
+      <div class="row"><label for="f_na">Numerical aperture</label><input id="f_na" type="number" min="0.2" max="0.55" step="0.01" value="0.33"></div>
+      <div class="row"><label for="f_focus">Focus offset [nm]</label><input id="f_focus" type="number" min="-80" max="80" step="5" value="0"></div>
+      </details>
+      <details open><summary>Machine</summary>
+      <div class="row"><label for="f_mirror">Mirror substrate</label><select id="f_mirror"><option value="ule">ULE</option><option value="silica">fused silica</option></select></div>
+      <div class="row"><label for="f_tzc">Zero-crossing offset [K]</label><input id="f_tzc" type="number" min="-40" max="40" step="1" value="0"></div>
+      <div class="row"><label for="f_bandwidth">Stage bandwidth [Hz]</label><input id="f_bandwidth" type="number" min="40" max="400" step="10" value="150"></div>
+      <div class="row"><label for="f_control">Dose control</label><select id="f_control"><option value="fixed">fixed</option><option value="hold_cd">hold CD</option></select></div>
+      <div class="row checks"><label><input id="f_c_stage" type="checkbox" checked> stage motion</label><label><input id="f_c_thermal" type="checkbox" checked> mirror heating</label><label><input id="f_c_noise" type="checkbox" checked> dose noise</label></div>
+      </details>
+      <details open><summary>Lot</summary>
+      <div class="row"><label for="f_wafers">Wafers</label><input id="f_wafers" type="number" min="1" max="50" value="3"></div>
+      <div class="row"><label for="f_trials">Stochastic resist trials</label><input id="f_trials" type="number" min="0" max="32" step="2" value="0"></div>
+      <div class="row"><label for="f_seed">Seed</label><input id="f_seed" type="number" min="0" max="100000" value="1"></div>
+      </details>
+      <div class="row"><button id="run_start">Start</button><button id="run_pause" disabled>Pause</button><button id="run_cancel" disabled>Cancel</button></div>
+      <progress id="run_progress" max="1" value="0"></progress>
+      <div id="status">idle</div>
+    </div>
+    <div id="history" style="display:none"><h2>Earlier runs</h2><select id="f_history"></select></div>
+    <h2>Selected part</h2><div id="info"></div>
+    <h2>This run</h2><div id="summary"></div>
+    <h2>Local views (not to machine scale)</h2><div id="maps"></div>
+    <h2>Stage and lot</h2>
+    <canvas id="chart_stage" class="chart" width="356" height="130"></canvas>
+    <canvas id="chart_lot" class="chart" width="356" height="110"></canvas>
+    <h2>Where the power goes (in-band from the filter on)</h2><div id="ledger"></div>
+    <h2>Legend</h2><div id="legend"></div>
+  </div>
+  <div id="foot">
+    <button id="play">Play</button>
+    <select id="speed" title="machine seconds per wall second">
+      <option value="0.05">0.05×</option><option value="0.25" selected>0.25×</option><option value="1">1×</option>
+    </select>
+    <input id="time" type="range" min="0" max="0" step="0.01" value="0">
+    <span id="clock"></span>
+  </div>
+</div>
+<!--BOOT-->
+</body>
+</html>

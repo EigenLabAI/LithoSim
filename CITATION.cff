@@ -1,0 +1,88 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LithoSim: a coupled EUV scanner simulator with an energy ledger, explicit frames and an interactive 3-D viewer"
+type: software
+authors:
+  - name: "CommonCapital"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/CommonCapital/LithoSim"
+url: "https://github.com/CommonCapital/LithoSim"
+keywords:
+  - EUV lithography
+  - scanner
+  - co-simulation
+  - multiphysics coupling
+  - energy budget
+  - lens heating
+  - image fading
+  - critical dimension
+  - three.js
+abstract: >-
+  A tested Python package that joins seven independently built and validated engines
+  (laser-produced-plasma source, collector, reflective mask, projection optics, wafer
+  and reticle stages, stochastic resist, thermal and vacuum) into one model of an EUV
+  exposure tool. A multirate orchestrator advances them wafer by wafer: the dose sets
+  the scan speed, the stage record and the pulse train are integrated over the
+  exposure window of a point on the wafer, the absorbed light heats a mirror whose
+  deformation returns as a wavefront error, and an optional dose controller closes a
+  fixed-point loop on the printed line width. An energy ledger accounts for every
+  watt between the laser and the wafer, coordinate frames carry their names and
+  refuse to be mixed, and runs are reproducible and restartable bit for bit. A local
+  run service and a browser viewer built on three.js show the machine in three
+  dimensions with every object marked as simulated, interpolated or decorative. The
+  couplings are verified against exact limits, conservation and each other; the model
+  is not validated against a measured scanner and is not the design of any real
+  machine.
+references:
+  - type: book
+    title: "Principles of Lithography"
+    authors:
+      - family-names: "Levinson"
+        given-names: "Harry J."
+    publisher:
+      name: "SPIE Press"
+    edition: "4"
+    year: 2019
+    doi: "10.1117/3.2525393"
+  - type: book
+    title: "Fundamental Principles of Optical Lithography"
+    authors:
+      - family-names: "Mack"
+        given-names: "Chris"
+    publisher:
+      name: "Wiley"
+    year: 2007
+    doi: "10.1002/9780470723876"
+  - type: book
+    title: "EUV Lithography"
+    authors:
+      - family-names: "Bakshi"
+        given-names: "Vivek"
+    publisher:
+      name: "SPIE Press"
+    edition: "2"
+    year: 2018
+    doi: "10.1117/3.2305675"
+  - type: article
+    title: "Position control in lithographic equipment"
+    authors:
+      - family-names: "Butler"
+        given-names: "Hans"
+    journal: "IEEE Control Systems"
+    volume: 31
+    issue: 5
+    start: 28
+    year: 2011
+    doi: "10.1109/MCS.2011.941882"
+  - type: article
+    title: "Zernike polynomials and atmospheric turbulence"
+    authors:
+      - family-names: "Noll"
+        given-names: "Robert J."
+    journal: "Journal of the Optical Society of America"
+    volume: 66
+    start: 207
+    year: 1976
+    doi: "10.1364/JOSA.66.000207"

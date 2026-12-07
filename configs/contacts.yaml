@@ -1,0 +1,6 @@
+# 24 nm contact holes at 48 nm pitch under annular illumination, with stochastic resist trials.
+seed: 1
+illumination: {shape: annular, sigma: 0.8, sigma_in: 0.4}
+pattern: {kind: contacts, pitch: 48 nm, cd: 24 nm, n_pitches: 2}
+resist: {stochastic: 4}
+lot: {wafers: 2}
