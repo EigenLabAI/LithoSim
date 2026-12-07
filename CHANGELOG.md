@@ -27,9 +27,11 @@ All notable changes to this project are documented here. The format follows
 - Named coordinate frames with homogeneous transforms that refuse to be composed out
   of order, the reticle-to-wafer image map, and a schematic beam path whose mirrors
   obey the law of reflection.
-- Adapters at the hand-overs, each with a validation check: band-edge nodes for the
-  collector's in-band integral, reticle layout from wafer-frame rectangles with the
-  inversion and magnification, removal of the rigid image shift before the resist.
+- Adapters at the hand-overs, each with a validation check: reticle layout from
+  wafer-frame rectangles with the inversion and magnification, removal of the rigid
+  image shift before the resist. A 5 % band-integration error found at the source →
+  collector hand-over was fixed in the collector engine itself (its 0.1.1) and vendored
+  back, so no adapter is needed there.
 - Scene description (`lithosim-scene/1`) with every object marked simulated,
   interpolated or decorative, and a browser viewer on three.js: orbit, exploded view,
   section cut, selection with the simulated facts of a part, timeline of the stages,

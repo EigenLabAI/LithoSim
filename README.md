@@ -32,7 +32,7 @@ happens between them:
 
 The model is **verified, not validated**. The hand-overs between engines, the
 conservation of energy, exact limits and reproducibility are checked (106 checks
-here, and 359 more in the engines' own suites, see [Validation](#validation)).
+here, and 364 more in the engines' own suites, see [Validation](#validation)).
 Nothing is compared with a measured scanner. Mirror counts, losses, stage parameters
 and the beam path are illustrative, and **no number here is a claim about any
 product**. The machine shown in the viewer is an original drawing for orientation:
@@ -85,9 +85,10 @@ heated projection mirror of ULE at its zero crossing, three wafers of 96 fields.
    pulse-to-pulse dose controller makes successive pulses anticorrelated, so the dose
    error of an exposure is 2.3 × 10⁻⁵, about 35 times below what 4.3 % per pulse
    over 1565 independent pulses would give.
-7. **Integration found a real discrepancy.** On the source engine's spectral grid the
-   collector engine reads the in-band power 5.0 % high (261.8 W for 249.4 W sent). An
-   adapter fixes the hand-over; the check stays in the suite.
+7. **Integration found a real bug, now fixed at its source.** On the source engine's
+   spectral grid the collector engine read the in-band power 5.0 % high (261.8 W for
+   249.4 W sent). The collector engine was corrected (its version 0.1.1) and now reads
+   249.5 W; a check here guards the hand-over.
 8. **A whole lot in seconds.** 12 s of setup and 0.86 s per wafer on a laptop.
 
 ## Quick start
@@ -213,7 +214,7 @@ laser pulse ─► plasma ─► collector ─► illuminator ─► mask ─►
 ```
 
 **The engines are copies.** `src/lithosim/engines/` holds verbatim copies of seven
-independent projects (22 300 lines), made by `tools/vendor_engines.py` together with
+independent projects (22 400 lines), made by `tools/vendor_engines.py` together with
 a manifest of versions and hashes. `lithosim info` prints it, every run records it,
 and a check fails if a copy has been edited. Nothing in an engine imports another
 engine; they meet only in `lithosim`.
@@ -221,7 +222,7 @@ engine; they meet only in `lithosim`.
 | Engine | Role here | Lines |
 |---|---|---|
 | `euv_source` | pulse energy balance, spectrum, angular emission, pulse train with jitter and dose control | 2692 |
-| `euv_collector` | ray trace of the collector, power at the intermediate focus | 2152 |
+| `euv_collector` | ray trace of the collector, power at the intermediate focus | 2263 |
 | `euv_mask` | multilayer reflectance and the field reflected by the pattern | 3682 |
 | `euv_projection` | partially coherent imaging with Zernike aberrations, throughput | 3533 |
 | `euv_stage` | both stages in six degrees of freedom, image motion | 4362 |
@@ -472,10 +473,15 @@ Putting independently validated engines together turned up things none of their 
 suites could.
 
 1. **A 5 % band-integration error at the source → collector hand-over.** The
-   collector engine integrates the 2 % band on whatever grid it is given. The source
-   engine's grid has no nodes at the band edges, and the collector reads 261.8 W for
-   249.4 W. `chain.band_exact` adds the two nodes (249.5 W). The collector project
-   should do this itself; until then the check reports the raw excess on every run.
+   collector engine summed the whole quadrature weights of the spectral nodes inside
+   the 2 % band, so each edge node also carried the half interval outside it. On its
+   own uniform grid that cost 1.8 %; on the source engine's grid, fine inside the band
+   and coarse outside, it read 261.8 W for 249.4 W. The fix was made in the
+   [EUV Collector Simulator](https://github.com/CommonCapital/EUV-Collector-Simulator)
+   (version 0.1.1 integrates over the band itself) and vendored back; the hand-over
+   now agrees to 0.06 % (249.5 W, the rest being the two engines' different
+   quadratures), and a check asserts that the result does not depend on where the
+   grid has its nodes.
 2. **Periodic optics, walled resist.** The projection engine images a periodic tile;
    the resist engine closes its tile with no-flux walls. A pattern displaced inside
    the tile therefore prints differently from the same pattern centred (0.02 nm of
@@ -494,8 +500,8 @@ suites could.
 ## Validation
 
 `lithosim validate` runs 106 checks of the integration; `--engines` adds the seven
-engine suites on the vendored copies (source 33, collector 20, mask 45, projection
-78, stage 119, resist 26, thermal and vacuum 38: 359 checks, all passing). A value
+engine suites on the vendored copies (source 33, collector 25, mask 45, projection
+78, stage 119, resist 26, thermal and vacuum 38: 364 checks, all passing). A value
 must stay under its limit (`<=`) or reach it (`>=`).
 
 | Group | Checks | What it establishes |
@@ -518,7 +524,7 @@ must stay under its limit (`<=`) or reach it (`>=`).
 | 2 | components: seven engines are present | 7 | ≥ 7 |
 | 3 | components: the four optical engines use the same wavelength [m] | 0 | ≤ 0 |
 | 4 | source -> collector: in-band power received vs sent (relative) | 5.7e-04 | ≤ 0.002 |
-| 5 | source -> collector: without the band-edge nodes the collector reads the band this much too high | 0.05 | ≥ 0.02 |
+| 5 | source -> collector: the band integral does not depend on where the source's grid has its nodes | 0 | ≤ 1.0e-12 |
 | 6 | source -> collector: total radiated power received vs sent (relative) | 6.6e-05 | ≤ 0.001 |
 | 7 | source -> collector: angular weight integrates to 1 over the sphere | 0 | ≤ 1.0e-09 |
 | 8 | collector: power budget closes [W] | 2.3e-13 | ≤ 1.0e-09 |
